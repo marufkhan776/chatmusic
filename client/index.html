@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncWatch - Watch Together</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="container">
+            <div class="hero">
+                <div class="logo">
+                    <i class="fas fa-play-circle"></i>
+                    <h1>SyncWatch</h1>
+                </div>
+                <p class="tagline">Watch videos and listen to music together with friends in real-time</p>
+                
+                <div class="action-cards">
+                    <div class="card create-card" id="create-room-btn">
+                        <div class="card-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <h3>Create Room</h3>
+                        <p>Start a new watch party and invite up to 3 friends</p>
+                    </div>
+                    
+                    <div class="card join-card" id="join-room-btn">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Join Room</h3>
+                        <p>Enter a room code to join an existing watch party</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Join Room Modal -->
+    <div id="join-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join Room</h2>
+                <span class="close" id="close-join-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="room-code">Room Code</label>
+                    <input type="text" id="room-code" placeholder="Enter 6-digit room code" maxlength="6">
+                </div>
+                <div class="input-group">
+                    <label for="username">Your Name</label>
+                    <input type="text" id="username" placeholder="Enter your name" maxlength="20">
+                </div>
+                <div class="modal-footer">
+                    <button id="join-room-submit" class="btn primary">Join Room</button>
+                    <button id="cancel-join" class="btn secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Room Modal -->
+    <div id="create-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Room</h2>
+                <span class="close" id="close-create-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="creator-username">Your Name</label>
+                    <input type="text" id="creator-username" placeholder="Enter your name" maxlength="20">
+                </div>
+                <div class="modal-footer">
+                    <button id="create-room-submit" class="btn primary">Create Room</button>
+                    <button id="cancel-create" class="btn secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Room Page -->
+    <div id="room-page" class="page">
+        <div class="room-container">
+            <!-- Header -->
+            <header class="room-header">
+                <div class="room-info">
+                    <h2 id="room-title">Room: <span id="room-id-display"></span></h2>
+                    <div class="room-stats">
+                        <span id="user-count">0/4 users</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="copy-room-code" class="btn icon-btn" title="Copy room code">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <button id="leave-room" class="btn icon-btn danger" title="Leave room">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="room-content">
+                <!-- Media Section -->
+                <div class="media-section">
+                    <div class="media-controls">
+                        <div class="media-input-group">
+                            <input type="url" id="media-url" placeholder="Paste video/audio URL here (YouTube, direct links)">
+                            <select id="media-type">
+                                <option value="video">Video</option>
+                                <option value="audio">Audio</option>
+                            </select>
+                            <button id="load-media" class="btn primary">Load</button>
+                        </div>
+                    </div>
+                    
+                    <div class="media-player" id="media-container">
+                        <div class="no-media">
+                            <i class="fas fa-play-circle"></i>
+                            <p>No media loaded</p>
+                            <small>Paste a URL above to start watching together</small>
+                        </div>
+                        <video id="video-player" controls style="display: none;"></video>
+                        <audio id="audio-player" controls style="display: none;"></audio>
+                    </div>
+                    
+                    <div class="sync-controls">
+                        <button id="sync-media" class="btn secondary">
+                            <i class="fas fa-sync"></i> Sync
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Section -->
+                <div class="chat-section">
+                    <div class="chat-header">
+                        <h3>Chat</h3>
+                        <div class="users-list" id="users-list"></div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chat-messages"></div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="message-input" placeholder="Type a message..." maxlength="500">
+                        <button id="send-message" class="btn primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loading-text">Connecting...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="socket.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
